@@ -1,0 +1,37 @@
+{
+  "start": "start",
+  "scenes": {
+    "start": {
+      "text": "You're at work. It's been a long day, because Joe has rambled on and on about hyper-particle acceleration. You're kinda thirsty so you walk over to the water fountain. You turn it on. Why is the water green?",
+      "choices": [
+        {
+          "label": "Drink from the fountain",
+          "goto": [
+            "drink",
+            "drink&die",
+            "drink&die",
+            "drink&die",
+            "drink&die",
+            "drink&die"
+          ]
+        },
+        {
+          "label": "Don't drink",
+          "goto": "no_drink"
+        }
+      ]
+    },
+    "drink&die": {
+      "text": "The water doesn't taste very good... you fall down and wake up in hell!",
+      "ending": true
+    },
+    "drink": {
+      "text": "",
+      "ending": true
+    },
+    "no_drink": {
+      "text": "The water looks very good... you see Joe walk by and drink from it. He turns into a angel!",
+      "ending": true
+    }
+  }
+}
