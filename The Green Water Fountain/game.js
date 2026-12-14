@@ -20,7 +20,7 @@ function showScene(id) {
     document.getElementById("text").textContent = scene.text;
     const choicesDiv = document.getElementById("choices");
     choicesDiv.innerHTML = "";
-    for (choice of scene.choices) {
+    for (const choice of scene.choices) {
         if (choice.requires && !flags.has(choice.requires)) continue;
         const button = document.createElement("button");
         button.textContent = choice.label;
