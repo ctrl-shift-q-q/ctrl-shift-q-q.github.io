@@ -25,10 +25,10 @@ function showScene(id) {
         const button = document.createElement("button");
         button.textContent = choice.label;
         button.onclick = () => {
-            if (choice.set) flags.add(choice.set)
-            showScene(pickDestination(choice.goto))
+            if (choice.set) flags.add(choice.set);
+            showScene(pickDestination(choice.goto));
         };
-        choices.Div.appendChild(button)
+        choicesDiv.appendChild(button);
     }
 }
 loadStory();
