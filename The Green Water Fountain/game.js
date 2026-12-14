@@ -2,7 +2,7 @@ let story = null;
 const flags = new Set();
 async function loadStory() {
     const response = await fetch("story.json");
-    story = await response.json;
+    story = await response.json();
     showScene(story.start);
 }
 function pickDestination(goto) {
