@@ -50,7 +50,7 @@ function showScene(id) {
             if (choice.set) flags.add(choice.set);
             if (choice.set && choice.set.includes("item_")) inventory.add(choice.set);
             if (choice.lose) flags.delete(choice.lose);
-            if (choice.needs) money -= choice.pay;
+            if (choice.pay) money -= choice.pay;
             if (choice.gain) money += choice.gain
             showScene(pickDestination(choice.goto));
         };
