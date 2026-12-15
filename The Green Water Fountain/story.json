@@ -1,5 +1,6 @@
 {
   "start": "start",
+  "startMoney": 40,
   "scenes": {
     "start": {
       "text": "You're at work. It's been a long day, because Joe has rambled on and on about hyper-particle acceleration. You're kinda thirsty so you walk over to the water fountain. You turn it on. Why is the water green?",
@@ -23,7 +24,12 @@
     },
     "drink&die": {
       "text": "The water doesn't taste very good... you fall down and wake up in hell!",
-      "ending": true
+      "choices": [
+        {
+          "label": "Say \"Goddamn\"",
+          "goto": "cuss_hell"
+        }
+      ]
     },
     "drink": {
       "text": "The water tastes very good! You become a god! You start to ascend to heaven and see God. Turns out God has a handlebar mustache and speaks old Hebrew.",
@@ -122,6 +128,38 @@
     },
     "shop1": {
       "text": "You walk into \"Hugo's Big Burger Peanut Butter Buns\" which has a new seasonal pistachio flavor.",
+      "choices": [
+        {
+          "label": "Buy it($13)",
+          "goto": "",
+          "pay": 13
+        },
+        {
+          "label": "Leave",
+          "goto": "street",
+          "set": "has_car"
+        }
+      ]
+    },
+    "street": {
+      "text": "You are on the street",
+      "ending": true
+    },
+    "cuss": {
+      "text": "God says \"Corpus tuum ab oculis meis aufer!\". And snaps his fingers. You wake up in Hell!",
+      "choices": [
+        {
+          "label": "Say \"Goddamn\"",
+          "goto": "cuss_hell"
+        },
+        {
+          "label": "Plead to Satan to spare you",
+          "goto": "satan_plead"
+        }
+      ]
+    },
+    "cuss_hell": {
+      "text": "Satan says \"Now that's what I'm talking about!\"",
       "ending": true
     }
   }
