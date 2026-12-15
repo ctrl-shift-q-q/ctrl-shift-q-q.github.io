@@ -83,7 +83,7 @@
         },
         {
           "label": "Don't drink",
-          "goto": "no drink3"
+          "goto": "no_drink3"
         }
       ]
     },
@@ -97,7 +97,8 @@
         },
         {
           "label": "Use door like a sane person",
-          "goto": "door_escape"
+          "goto": "door_escape",
+          "set": "has_car"
         },
         {
           "label": "Go on your computer",
@@ -131,19 +132,25 @@
       "choices": [
         {
           "label": "Buy it($13)",
-          "goto": "",
-          "pay": 13
+          "goto": "street",
+          "pay": 13,
+          "set": "hugo_bun"
         },
         {
           "label": "Leave",
-          "goto": "street",
-          "set": "has_car"
+          "goto": "street"
         }
       ]
     },
     "street": {
-      "text": "You are on the street",
-      "ending": true
+      "text": "You are on the street.",
+      "choices": [
+        {
+          "label": "Drive on the road",
+          "goto": "road",
+          "requires": "has_car"
+        }
+      ]
     },
     "cuss": {
       "text": "God says \"Corpus tuum ab oculis meis aufer!\". And snaps his fingers. You wake up in Hell!",
@@ -159,8 +166,34 @@
       ]
     },
     "cuss_hell": {
-      "text": "Satan says \"Now that's what I'm talking about!\"",
+      "text": "Satan says \"Now that's what I'm talking about!\".",
       "ending": true
+    },
+    "satan_plead": {
+      "text": "Satan says \"We don't accept wimps.\". He throws you in the bottomless pit.",
+      "choices": [
+        {
+          "label": "Try making a tunnel",
+          "goto": "hell_tunnel"
+        },
+        {
+          "label": "Socialize",
+          "goto": "hell_talk"
+        }
+      ]
+    },
+    "big_G": {
+      "text": "God says \"Quid agitur, angele parve? Quo modo huc venisti?\".",
+      "choices": [
+        {
+          "label": "Say \"I don't understand you.\"",
+          "goto": "god_translate"
+        },
+        {
+          "label": "Pretend to understand",
+          "goto": "be_stupid_god"
+        }
+      ]
     }
   }
 }
