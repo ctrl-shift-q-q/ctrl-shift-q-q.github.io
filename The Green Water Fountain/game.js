@@ -1,8 +1,11 @@
 let story = null;
 const flags = new Set();
+let inventory = new Set();
+let money = 0;
 async function loadStory() {
     const response = await fetch("story.json");
     story = await response.json();
+    money = story.startingMoney
     showScene(story.start);
 }
 function pickDestination(goto) {
@@ -13,9 +16,9 @@ function pickDestination(goto) {
 }
 function meetsRequirement(req){
     if (req.startsWith("!")){
-        return !flags.has(req.slice(1))
+        return !flags.has(req.slice(1));
     }
-    return flags.has(req)
+    return flags.has(req);
 }
 function showScene(id) {
     const scene = story.scenes[id];
@@ -24,14 +27,20 @@ function showScene(id) {
         return
     }
     document.getElementById("text").textContent = scene.text;
+    document.getElementById("money").textContent = money;
     const choicesDiv = document.getElementById("choices");
     choicesDiv.innerHTML = "";
+    if (scene.ending) return;
     for (const choice of scene.choices) {
         if (choice.requires && !meetsRequirement(choice.requires)) continue;
+        if (choice.needs && money < choice.needs) continue;
         const button = document.createElement("button");
         button.textContent = choice.label;
         button.onclick = () => {
             if (choice.set) flags.add(choice.set);
+            if (choice.lose) flags.delete(choice.lose);
+            if (choice.needs) money -= choice.pay;
+            if (choice.gain) money += choice.gain
             showScene(pickDestination(choice.goto));
         };
         choicesDiv.appendChild(button);
