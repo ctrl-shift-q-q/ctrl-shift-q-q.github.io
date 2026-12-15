@@ -5,7 +5,7 @@ let money = 0;
 async function loadStory() {
     const response = await fetch("story.json");
     story = await response.json();
-    money = story.startingMoney
+    money = story.startMoney
     showScene(story.start);
 }
 function pickDestination(goto) {
