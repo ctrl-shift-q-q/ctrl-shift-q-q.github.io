@@ -32,7 +32,7 @@
       ]
     },
     "drink": {
-      "text": "The water tastes very good! You become a god! You start to ascend to heaven and see God. Turns out God has a handlebar mustache and speaks old Hebrew.",
+      "text": "The water tastes very good! You become an angel! You start to ascend to heaven and see God. Turns out God has a handlebar mustache and speaks old latin.",
       "choices": [
         {
           "label": "Say \"Oh fuck\"",
@@ -106,7 +106,8 @@
         },
         {
           "label": "Eat Joe's sandwich",
-          "goto": "sandwich"
+          "goto": "sandwich",
+          "requires": "!item_joe_sandwich"
         }
       ]
     },
@@ -119,7 +120,7 @@
       "choices": [
         {
           "label": "Get in car",
-          "goto": "car1"
+          "goto": "road"
         },
         {
           "label": "Go to a shop",
@@ -192,6 +193,33 @@
         {
           "label": "Pretend to understand",
           "goto": "be_stupid_god"
+        }
+      ]
+    },
+    "shoot_god": {
+      "text": "God says \"Vale!\" And you go to hell.",
+      "choices": [
+        {
+          "label": "Say \"Goddamn\"",
+          "goto": "cuss_hell"
+        },
+        {
+          "label": "Plead to Satan to spare you",
+          "goto": "satan_plead"
+        }
+      ]
+    },
+    "sandwich": {
+      "text": "You find Joe's sandwich in the fridge.",
+      "choices": [
+        {
+          "label": "Take it",
+          "goto": "no_drink3",
+          "set": "item_joe_sandwich"
+        },
+        {
+          "label": "Leave it",
+          "goto": "no_drink3"
         }
       ]
     }
