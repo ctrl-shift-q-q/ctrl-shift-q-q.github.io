@@ -11,6 +11,12 @@ function pickDestination(goto) {
     }
     return goto;
 }
+function meetsRequirement(req){
+    if (req.startsWith("!")){
+        return !flags.has(req.slice(1))
+    }
+    return flags.has(req)
+}
 function showScene(id) {
     const scene = story.scenes[id];
     if (!scene) {
@@ -21,7 +27,7 @@ function showScene(id) {
     const choicesDiv = document.getElementById("choices");
     choicesDiv.innerHTML = "";
     for (const choice of scene.choices) {
-        if (choice.requires && !flags.has(choice.requires)) continue;
+        if (choice.requires && !meetsRequirement(choice.requires)) continue;
         const button = document.createElement("button");
         button.textContent = choice.label;
         button.onclick = () => {
