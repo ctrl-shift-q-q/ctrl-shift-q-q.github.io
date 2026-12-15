@@ -26,11 +26,102 @@
       "ending": true
     },
     "drink": {
-      "text": "The water tastes very good! You become a god!",
-      "ending": true
+      "text": "The water tastes very good! You become a god! You start to ascend to heaven and see God. Turns out God has a handlebar mustache and speaks old Hebrew.",
+      "choices": [
+        {
+          "label": "Say \"Oh fuck\"",
+          "goto": "cuss"
+        },
+        {
+          "label": "Say \"Wassup big G\"",
+          "goto": "big_G"
+        },
+        {
+          "label": "pull out angel gun and shoot god",
+          "goto": "shoot_god"
+        }
+      ]
     },
     "no_drink": {
-      "text": "The water looks very good... you see Joe walk by and drink from it. He turns into a angel!",
+      "text": "The water looks very good... you see Joe walk by and drink from it. He turns into an angel!",
+      "choices": [
+        {
+          "label": "Drink",
+          "goto": [
+            "drink",
+            "drink&die",
+            "drink&die",
+            "drink&die",
+            "drink&die",
+            "drink&die"
+          ]
+        },
+        {
+          "label": "Don't drink",
+          "goto": "no_drink2"
+        }
+      ]
+    },
+    "no_drink2": {
+      "text": "You see another coworker walk by and drink. They die and turn green!",
+      "choices": [
+        {
+          "label": "Drink",
+          "goto": [
+            "drink",
+            "drink&die",
+            "drink&die",
+            "drink&die",
+            "drink&die"
+          ]
+        },
+        {
+          "label": "Don't drink",
+          "goto": "no drink3"
+        }
+      ]
+    },
+    "no_drink3": {
+      "text": "Ok you gave up on drinking. Turns out work is over. What do you do?",
+      "choices": [
+        {
+          "label": "Break window to get out",
+          "goto": "window_escape",
+          "set": "broken_leg"
+        },
+        {
+          "label": "Use door like a sane person",
+          "goto": "door_escape"
+        },
+        {
+          "label": "Go on your computer",
+          "goto": "comp_time"
+        },
+        {
+          "label": "Eat Joe's sandwich",
+          "goto": "sandwich"
+        }
+      ]
+    },
+    "window_escape": {
+      "text": "You break the window with a chair and jump down. Now you have a broken leg!",
+      "ending": true
+    },
+    "door_escape": {
+      "text": "You walk down the stairs. You feel kinda boring.",
+      "choices": [
+        {
+          "label": "Get in car",
+          "goto": "car1"
+        },
+        {
+          "label": "Go to a shop",
+          "goto": "shop1"
+        }
+      ]
+    },
+    "shop1": {
+      "text": "You walk into \"Hugo's Big Burger Peanut Butter Buns\" which has a new seasonal pistachio flavor.",
       "ending": true
     }
   }
