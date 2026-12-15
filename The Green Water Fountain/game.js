@@ -26,8 +26,15 @@ function showScene(id) {
         document.getElementById("text").textContent = "Error: Missing scene, id = '${id}'";
         return
     }
+    //set all the scene stuff
     document.getElementById("text").textContent = scene.text;
-    document.getElementById("money").textContent = money;
+    inventoryDiv = document.getElementById("inventory")
+    inventoryDiv.innerHTML = "";
+    for (const item of inventory) {
+        const li = document.createElement("li");
+        inventoryDiv.appendChild(li);
+    }
+    document.getElementById("money").textContent = "money: $" + money;
     const choicesDiv = document.getElementById("choices");
     choicesDiv.innerHTML = "";
     if (scene.ending) return;
@@ -39,6 +46,7 @@ function showScene(id) {
         if (choice.pay && money < choice.pay) button.disabled = true; button.textContent += " (not enough money)";
         button.onclick = () => {
             if (choice.set) flags.add(choice.set);
+            if (choice.set && choice.set.includes("item_")) inventory.add(choice.set);
             if (choice.lose) flags.delete(choice.lose);
             if (choice.needs) money -= choice.pay;
             if (choice.gain) money += choice.gain
