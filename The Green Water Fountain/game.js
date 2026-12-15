@@ -36,6 +36,7 @@ function showScene(id) {
         if (choice.needs && money < choice.needs) continue;
         const button = document.createElement("button");
         button.textContent = choice.label;
+        if (choice.pay && money < choice.pay) button.disabled = true; button.textContent += " (not enough money)";
         button.onclick = () => {
             if (choice.set) flags.add(choice.set);
             if (choice.lose) flags.delete(choice.lose);
