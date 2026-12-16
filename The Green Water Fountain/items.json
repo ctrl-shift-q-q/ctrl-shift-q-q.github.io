@@ -1,0 +1,18 @@
+{
+    "item_joe_sandwich":{
+        "name":"Joe's sandwich",
+        "tags":{"food":1,"sandwich":1}
+    },
+    "item_hugo_bun":{
+        "name":"Hugo's Big Burger Peanut Butter Bun: pistachio seasonal flavor",
+        "tags":{"food":1,"burger_bun":1}
+    },
+    "item_happy_burger":{
+        "name":"Happy's Amusement Park!!!1! burger",
+        "tags":{"food":1,"trash":1}
+    },
+    "item_happy_fries":{
+        "name":"Happy's Amusement Park!!!1! fries",
+        "tags":{"food":1,"trash":1}
+    }
+}

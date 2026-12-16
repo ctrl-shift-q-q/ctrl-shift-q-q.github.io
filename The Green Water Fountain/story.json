@@ -28,6 +28,10 @@
         {
           "label": "Say \"Goddamn\"",
           "goto": "cuss_hell"
+        },
+        {
+          "label": "Plead to Satan to spare you",
+          "goto": "satan_plead"
         }
       ]
     },
@@ -35,7 +39,7 @@
       "text": "The water tastes very good! You become an angel! You start to ascend to heaven and see God. Turns out God has a handlebar mustache and speaks old latin.",
       "choices": [
         {
-          "label": "Say \"Oh fuck\"",
+          "label": "Say \"Oh hell\"",
           "goto": "cuss"
         },
         {
@@ -45,6 +49,10 @@
         {
           "label": "pull out angel gun and shoot god",
           "goto": "shoot_god"
+        },
+        {
+          "label": "say nothing",
+          "goto": "god_talk"
         }
       ]
     },
@@ -113,7 +121,18 @@
     },
     "window_escape": {
       "text": "You break the window with a chair and jump down. Now you have a broken leg!",
-      "ending": true
+      "choices": [
+        {
+          "label": "Call 911",
+          "goto": "call_911",
+          "pay": 40
+        },
+        {
+          "label": "Tough it out",
+          "goto": "street",
+          "set": "has_broken_leg"
+        }
+      ]
     },
     "door_escape": {
       "text": "You walk down the stairs. You feel kinda boring.",
@@ -135,7 +154,7 @@
           "label": "Buy it($13)",
           "goto": "street",
           "pay": 13,
-          "set": "hugo_bun"
+          "set": "item_hugo_bun"
         },
         {
           "label": "Leave",
@@ -150,6 +169,15 @@
           "label": "Drive on the road",
           "goto": "road",
           "requires": "has_car"
+        },
+        {
+          "label": "Try to steal a car",
+          "goto": "steal_car"
+        },
+        {
+          "label": "Wreck havoc",
+          "goto": "street_havoc",
+          "requires": "devil"
         }
       ]
     },
@@ -168,7 +196,16 @@
     },
     "cuss_hell": {
       "text": "Satan says \"Now that's what I'm talking about!\".",
-      "ending": true
+      "choices": [
+        {
+          "label": "Say \"Any way I could go back up there?\"",
+          "goto": "hell_go_up"
+        },
+        {
+          "label": "Do a dance",
+          "goto": "hell_dance"
+        }
+      ]
     },
     "satan_plead": {
       "text": "Satan says \"We don't accept wimps.\". He throws you in the bottomless pit.",
@@ -220,6 +257,161 @@
         {
           "label": "Leave it",
           "goto": "no_drink3"
+        }
+      ]
+    },
+    "road": {
+      "text": "Where do you go?",
+      "choices": [
+        {
+          "label": "Happy's Amusement Park!!!1!",
+          "goto": "amu_park"
+        },
+        {
+          "label": "Idk bro",
+          "goto": "death_valley"
+        },
+        {
+          "label": "That super creepy house over there",
+          "goto": "creep_house"
+        },
+        {
+          "label": "Actually, I dont want to go anywhere",
+          "goto": "street"
+        }
+      ]
+    },
+    "amu_park": {
+      "text": "Welcome to Happy's Amusement Park!!!1! Eat our knock-off McDonalds burgers or go on a very safe ride.",
+      "choices": [
+        {
+          "label": "Go to burger house",
+          "goto": "happy_burger"
+        },
+        {
+          "label": "Roller-coaster",
+          "goto": "coaster"
+        },
+        {
+          "label": "Alley",
+          "goto": "amu_alley"
+        },
+        {
+          "label": "Go home",
+          "goto": "amu_leave"
+        }
+      ]
+    },
+    "happy_burger": {
+      "text": "\"What can I get for you?\", says the teenage employee.",
+      "choices": [
+        {
+          "label": "burger($30)",
+          "goto": "happy_burger",
+          "pay": 30,
+          "set": "item_happy_burger"
+        },
+        {
+          "label": "fries($20)",
+          "goto": "happy_burger",
+          "pay": 20,
+          "set": "item_happy_fries"
+        },
+        {
+          "label": "leave",
+          "goto": "amu_park"
+        }
+      ]
+    },
+    "god_talk": {
+      "text": "God says \"Itaque hoc quodam modo colloquium est ad munus petendum.\"",
+      "choices": [
+        {
+          "label": "Say \"I don't understand you.\"",
+          "goto": "god_translate"
+        },
+        {
+          "label": "Pretend to understand",
+          "goto": "be_stupid_god"
+        }
+      ]
+    },
+    "god_translate": {
+      "text": "God says \"Oh sorry I thought you understood classical Latin. My bad. So as I was saying this is a job interview\"",
+      "choices": [
+        {
+          "label": "Give resume",
+          "goto": "heaven_resume"
+        },
+        {
+          "label": "Say \"I don't really like interviews\"",
+          "goto": "no_like_interviews"
+        },
+        {
+          "label": "Why do you speak classical Latin",
+          "goto": "why_latin"
+        }
+      ]
+    },
+    "no_like_interviews": {
+      "text": "God says \"Oh then you can go to hell then\". You wake up in hell.",
+      "choices": [
+        {
+          "label": "Say \"Goddamnit\"",
+          "goto": "cuss_hell"
+        },
+        {
+          "label": "Plead to Satan to spare you",
+          "goto": "satan_plead"
+        }
+      ]
+    },
+    "hell_go_up": {
+      "text": "Satan says \"Well there's one way...\". He turns you into a devil and teleports you back up.",
+      "choices": [
+        {
+          "label": "Continue",
+          "goto": "street",
+          "set": "devil"
+        }
+      ]
+    },
+    "call_911": {
+      "text": "You wake up in the hospital.",
+      "ending": true
+    },
+    "comp_time": {
+      "text": "You go on the computer.",
+      "choices": [
+        {
+          "label": "Go to ctrl-shift-q-q.github.io",
+          "goto": "this_web"
+        },
+        {
+          "label": "Go search up \"Why is there a green water fountain at my work\"",
+          "goto": "why"
+        },
+        {
+          "label": "Leave",
+          "goto": "no_drink3"
+        }
+      ]
+    },
+    "this_web": {
+      "text": "Your at ctrl-shift-q-q.github.io",
+      "choices": [
+        {
+          "label": "Click \"the green water fountain\"",
+          "goto": "start"
+        }
+      ]
+    },
+    "why": {
+      "text": "Because",
+      "choices": [
+        {
+          "label": "Go back",
+          "goto": "comp_time"
         }
       ]
     }

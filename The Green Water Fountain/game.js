@@ -2,9 +2,12 @@ let story = null;
 const flags = new Set();
 let inventory = new Set();
 let money = 0;
+let item_data = null
 async function loadStory() {
     const response = await fetch("story.json");
     story = await response.json();
+    const response2 = await fetch("items.json");
+    item_data = await response2.json();
     money = story.startMoney;
     showScene(story.start);
 }
@@ -15,10 +18,15 @@ function pickDestination(goto) {
     return goto;
 }
 function meetsRequirement(req){
+    let req2 = req
     if (req.startsWith("!")){
-        return !flags.has(req.slice(1));
+        req2 = !flags.has(req.slice(1));
     }
-    return flags.has(req);
+    if (req.startsWith("#")){
+        const tag = req2.slice(1);
+        return [...inventory].some(id => id in item_data && tag in items[id].tags)
+    }
+    return flags.has(req2);
 }
 function showScene(id) {
     const scene = story.scenes[id];
@@ -32,6 +40,7 @@ function showScene(id) {
     inventoryDiv.innerHTML = "";
     for (const item of inventory) {
         const li = document.createElement("li");
+        li.innerHTML = item_data[item].name
         inventoryDiv.appendChild(li);
     }
     document.getElementById("money").textContent = "money: $" + money;
@@ -49,7 +58,13 @@ function showScene(id) {
         button.onclick = () => {
             if (choice.set) flags.add(choice.set);
             if (choice.set && choice.set.includes("item_")) inventory.add(choice.set);
-            if (choice.lose) flags.delete(choice.lose);
+            if (choice.lose) {
+                if (!choice.lose.startsWith("#")) {
+                    if (choice.lose.includes("item_")) inventory.delete(choice.lose)
+                    flags.delete(choice.lose);  
+                }
+                else flags.delete(Object.keys(item_data).filter(id => choice.lose in items_data[id].tags))
+            }
             if (choice.pay) money -= choice.pay;
             if (choice.gain) money += choice.gain
             showScene(pickDestination(choice.goto));
