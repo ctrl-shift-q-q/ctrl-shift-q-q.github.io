@@ -49,6 +49,7 @@ function showScene(id) {
     if (scene.ending) return;
     for (const choice of scene.choices) {
         if (choice.requires && !meetsRequirement(choice.requires)) continue;
+        if (choice.lose && !meetsRequirement(choice.lose)) continue;
         if (choice.needs && money < choice.needs) continue;
         const button = document.createElement("button");
         button.textContent = choice.label;
