@@ -460,6 +460,36 @@
           "goto": "home"
         }
       ]
+    },
+    "hell_talk": {
+      "text": "You talk with a person. They say \"I let a baby cross the street without anybody. What did you do?\"",
+      "choices": [
+        {
+          "label": "Say \"IDK bro\"",
+          "goto": "hell_truth"
+        },
+        {
+          "label": "Say \"I had million dollars and then I did't give one of them\"",
+          "goto": "hell_tall_tales"
+        },
+        {
+          "label": "Talk with someone else",
+          "goto": "hell_talk2"
+        }
+      ]
+    },
+    "hell_tunnel": {
+      "text": "You have no shovel.",
+      "choices": [
+        {
+          "label": "Dig with hands",
+          "goto": "hell_tunnel2"
+        },
+        {
+          "label": "Give up",
+          "goto": "hell_give_up"
+        }
+      ]
     }
   }
 }
