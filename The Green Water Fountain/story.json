@@ -125,6 +125,7 @@
         {
           "label": "Call 911",
           "goto": "call_911",
+          "set": "has_broken_leg",
           "pay": 40
         },
         {
@@ -298,7 +299,7 @@
         },
         {
           "label": "Go home",
-          "goto": "amu_leave"
+          "goto": "home"
         }
       ]
     },
@@ -378,7 +379,17 @@
     },
     "call_911": {
       "text": "You wake up in the hospital.",
-      "ending": true
+      "choices": [
+        {
+          "label": "Walk out",
+          "goto": "street",
+          "requires": "!has_broken_leg"
+        },
+        {
+          "label": "Call for nurse",
+          "goto": "call_nurse"
+        }
+      ]
     },
     "comp_time": {
       "text": "You go on the computer.",
@@ -412,6 +423,41 @@
         {
           "label": "Go back",
           "goto": "comp_time"
+        }
+      ]
+    },
+    "coaster": {
+      "text": "You go in loops and loops and then you fall!",
+      "choices": [
+        {
+          "label": "Awesome",
+          "goto": "call_911"
+        },
+        {
+          "label": "Scream",
+          "goto": "call_911"
+        },
+        {
+          "label": "Eat your fries",
+          "goto": "",
+          "lose": "item_happy_fries"
+        }
+      ]
+    },
+    "home": {
+      "text": "You are finally at home",
+      "choices": [
+        {
+          "label": "Fridge",
+          "goto": "home_fridge"
+        },
+        {
+          "label": "Go to basement",
+          "goto": "home_basement"
+        },
+        {
+          "label": "Stall",
+          "goto": "home"
         }
       ]
     }
